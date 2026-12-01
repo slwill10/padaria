@@ -1,0 +1,4 @@
+{% extends 'loja/base.html' %}
+{% block content %}
+<section class="section narrow"><span class="eyebrow">PEDIDO PARA RETIRADA</span><h1>Faça seu pedido</h1><p class="muted">Preencha os dados e retire seus produtos na padaria.</p><form method="post" class="form-card">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}</div>{% endfor %}<button type="submit" class="btn">Confirmar pedido →</button></form></section>
+{% endblock %}

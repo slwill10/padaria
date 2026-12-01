@@ -1,0 +1,5 @@
+{% extends 'loja/base.html' %}
+{% block content %}
+<section class="hero"><span class="eyebrow">FRESQUINHO TODOS OS DIAS</span><h1>Seu pão favorito, sem enfrentar filas.</h1><p>Escolha o que deseja, faça seu pedido e retire na padaria no horário combinado.</p><a class="btn" href="{% url 'pedido' %}">Fazer meu pedido →</a></section>
+<section class="section"><h2>Nossos produtos</h2><p class="muted">Opções simples e deliciosas para você.</p><div class="cards">{% for produto in produtos %}<article class="product"><div class="product-icon">{% if 'queijo' in produto.nome %}🧀{% elif 'Bolo' in produto.nome %}🍰{% else %}🥖{% endif %}</div><h3>{{ produto.nome }}</h3><p>{{ produto.descricao }}</p><strong>R$ {{ produto.preco }}</strong></article>{% empty %}<p>Produtos em breve.</p>{% endfor %}</div></section>
+{% endblock %}

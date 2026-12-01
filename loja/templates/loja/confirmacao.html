@@ -1,0 +1,4 @@
+{% extends 'loja/base.html' %}
+{% block content %}
+<section class="section narrow"><div class="form-card confirmation"><div class="check">✓</div><h1>Pedido recebido!</h1><p>Obrigado, {{ pedido.cliente }}. Seu pedido foi registrado.</p><div class="receipt"><p><b>Pedido:</b> #{{ pedido.id }}</p><p><b>Produto:</b> {{ pedido.produto.nome }}</p><p><b>Quantidade:</b> {{ pedido.quantidade }}</p><p><b>Total:</b> R$ {{ pedido.total|floatformat:2 }}</p><p><b>Retirada:</b> {{ pedido.horario_retirada|time:'H:i' }}</p></div><p class="muted">O pagamento será feito na padaria, no momento da retirada.</p><a class="btn" href="{% url 'inicio' %}">Voltar ao início</a></div></section>
+{% endblock %}
